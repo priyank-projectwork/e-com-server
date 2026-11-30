@@ -15,7 +15,7 @@ const {
  */
 const getProducts = async (req, res, next) => {
   try {
-    res.setHeader('X-Served-By', require('os').hostname());
+    res.setHeader('X-Served-By', require('os').hostname() + '-test-v2');
 
     // Backward compatibility: ignore legacy 'page' param without breaking
     const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 10));
