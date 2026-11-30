@@ -1,7 +1,6 @@
 # Node
 node_modules/
 npm-debug.log
-package-lock.json
 
 # Env - password wali file, kabhi 【entity-GitHub¦canonical_name=GitHub】 pe nahi jani chahiye
 .env
