@@ -8,9 +8,8 @@ COPY package*.json ./
 # Install production dependencies only
 RUN npm ci --omit=dev
 
-# Copy application source code and seed dataset
+# Copy application source code
 COPY src/ ./src/
-COPY flipkart_fashion_products_dataset.json ./flipkart_fashion_products_dataset.json
 
 EXPOSE 4000
 
