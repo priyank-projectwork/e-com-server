@@ -46,9 +46,7 @@ services:
 
   # ================= NODE API - 3 REPLICAS =================
   node-1:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/priyank-projectwork/e-com-server:latest
     container_name: lab-node-1
     restart: unless-stopped
     ulimits:
@@ -92,9 +90,7 @@ services:
       retries: 3
 
   node-2:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/priyank-projectwork/e-com-server:latest
     container_name: lab-node-2
     restart: unless-stopped
     ulimits:
@@ -138,9 +134,7 @@ services:
       retries: 3
 
   node-3:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/priyank-projectwork/e-com-server:latest
     container_name: lab-node-3
     restart: unless-stopped
     ulimits:
@@ -337,6 +331,12 @@ services:
         limits:
           cpus: "0.5"
           memory: 512M
+
+  watchtower:
+    image: containrrr/watchtower
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 30 --cleanup
 
 # ================= VOLUMES - Data Docker Me Hi Rahega =================
 volumes:
