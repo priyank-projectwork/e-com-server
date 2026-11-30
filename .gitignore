@@ -1,0 +1,33 @@
+# Node
+node_modules/
+npm-debug.log
+package-lock.json
+
+# Env - password wali file, kabhi 【entity-GitHub¦canonical_name=GitHub】 pe nahi jani chahiye
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Badi wali dataset file - 78 MB wali, 【entity-GitHub¦canonical_name=GitHub】 pe nahi jani chahiye
+flipkart_fashion_products_dataset.json
+
+# Docker data - Mongo, Redis ka data, bahut bada hota hai
+data/
+mongo-data/
+redis-data/
+*.tar
+
+# OS wali faltu file
+.DS_Store
+Thumbs.db
+
+# Editor wali
+.vscode/
+.idea/
+
+# Git wali
+.git/

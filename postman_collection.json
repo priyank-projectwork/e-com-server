@@ -1,0 +1,96 @@
+{
+  "info": {
+    "_postman_id": "c1f7b8a2-7b5e-4b6a-93be-123456789abc",
+    "name": "E-Commerce Products API",
+    "description": "API collection for E-Commerce Node.js & MongoDB Server",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "fa8e22d6-c0b6-5229-bb9e-ad52eda39a0a",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Get Products (Paginated)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products?page=1&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "description": "Page number (min: 1)"
+            },
+            {
+              "key": "limit",
+              "value": "10",
+              "description": "Items per page (max: 100)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Products (Filtered by Brand & Category)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products?page=1&limit=10&brand=York",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "brand",
+              "value": "York"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Single Product by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products/{{productId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products", "{{productId}}"]
+        }
+      }
+    }
+  ]
+}

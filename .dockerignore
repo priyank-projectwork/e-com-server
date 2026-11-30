@@ -1,0 +1,14 @@
+node_modules
+logs
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+tests
+bench
+k6
+scripts
+*.md
+postman_collection.json
+ecosystem.config.json

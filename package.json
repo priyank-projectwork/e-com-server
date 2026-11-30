@@ -1,0 +1,51 @@
+{
+  "name": "e-com-server",
+  "version": "1.0.0",
+  "description": "E-commerce REST API server with MongoDB",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "seed": "node src/features/products/products.seed.js",
+    "test": "node tests/verify.js",
+    "bench": "node bench/cli.js",
+    "benchmarks": "node bench/cli.js",
+    "pm2:start": "pm2 start ecosystem.config.json --only ecom-server-prod",
+    "pm2:stop": "pm2 stop ecosystem.config.json --only ecom-server-prod",
+    "pm2:delete": "pm2 delete ecosystem.config.json --only ecom-server-prod",
+    "pm2:restart": "pm2 restart ecosystem.config.json --only ecom-server-prod",
+    "pm2:reload": "pm2 reload ecosystem.config.json --only ecom-server-prod",
+    "pm2:status": "pm2 status",
+    "pm2:logs": "pm2 logs ecom-server-prod",
+    "pm2:monit": "pm2 monit",
+    "k6:smoke": "k6 run k6/smoke-test.js",
+    "k6:load": "k6 run k6/load-test.js",
+    "k6:stress": "k6 run k6/stress-test.js",
+    "k6:production": "k6 run k6/production-load-test.js",
+    "load-test": "node scripts/run-load-test.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "rest-api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "compression": "^1.8.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.2",
+    "morgan": "^1.10.0",
+    "prom-client": "^15.1.3",
+    "redis": "^6.4.0"
+  },
+  "devDependencies": {
+    "@clack/prompts": "^1.9.0",
+    "nodemon": "^3.1.9",
+    "pm2": "^7.1.2"
+  }
+}
