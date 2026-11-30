@@ -25,8 +25,12 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build Docker image from Dockerfile
-        run: docker build -t ghcr.io/priyank-projectwork/e-com-server:latest -f Dockerfile .
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
-      - name: Push Docker image
-        run: docker push ghcr.io/priyank-projectwork/e-com-server:latest
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ghcr.io/priyank-projectwork/e-com-server:latest
