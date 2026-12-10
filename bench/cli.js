@@ -17,6 +17,8 @@ const TEST_LABELS = {
   '03-breakpoint-1000-users-1min.js': '0-1,000 Users for 1 Min (Breakpoint Capacity)',
   '04-breakpoint-3000-users-2min.js': '0-3,000 Users for 2 Min (High Saturation)',
   '05-breakpoint-5000-users-1min.js': '0-5,000 Users for 1 Min (Extreme Limit)',
+  '06-breakpoint-8000-users-1min.js': '0-8,000 Users for 1 Min (Super Extreme)',
+  '07-breakpoint-10000-users-1min.js': '0-10,000 Users for 1 Min (Breakpoint)',
 };
 
 const stopIfCancel = (value) => {
